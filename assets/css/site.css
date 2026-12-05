@@ -272,7 +272,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Sectors: photo beside ruled rows (about) ---------- */
 @layer sections {
 #sectors { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px 5vw; align-items: center; padding: var(--space-2) var(--space-1); }
-#sectors .sec-photo { aspect-ratio: 4 / 5; border-radius: var(--radius-2); overflow: hidden; background: var(--color-8); }
+#sectors .sec-photo { aspect-ratio: 4 / 3; border-radius: var(--radius-2); overflow: hidden; background: var(--color-8); }
 #sectors .sec-photo img { width: 100%; height: 100%; object-fit: cover; }
 #sectors .sec-copy { display: grid; gap: 22px; }
 #sectors .sec-intro { max-width: 32em; }
@@ -484,4 +484,39 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Divider when a navy band sits directly above the navy footer */
 @layer sections {
 main:has(> :is(#packs, .quote-band):last-child) + #footer { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-1) 14%, transparent); }
+}
+
+/* Services page: main services with their sub-services */
+@layer sections {
+#opening .op-body p + p { margin-top: 12px; }
+#how.how--services .how-step { grid-template-columns: 72px minmax(0, 0.8fr) minmax(0, 1.3fr); }
+#how.how--services .how-step__text { max-width: none; }
+#how .how-subs { display: grid; gap: 26px; margin-top: 28px; }
+#how .how-sub { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 22px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--color-2) 10%, transparent); scroll-margin-top: 96px; }
+#how .how-sub > img { align-self: start; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-3); }
+#how .how-sub h4 { margin: 0 0 6px; color: var(--color-2); font-family: var(--font-1); font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+#how .how-sub p { margin: 0; }
+#how .how-sub .how-step__tags { margin-top: 14px; }
+@media (max-width: 760px) {
+  #how.how--services .how-step { grid-template-columns: 44px minmax(0, 1fr); }
+  #how.how--services .how-step__text { grid-column: 1 / -1; }
+  #how .how-sub { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #how .how-sub > img { aspect-ratio: 16 / 9; }
+}
+}
+
+/* About page: value icons in place of photos */
+@layer sections {
+#care .care-photo--icon { display: grid; place-items: center; background: var(--color-8); color: var(--color-3); }
+#care .care-photo--icon svg { width: auto; height: 46%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+/* Logo: mark only, larger */
+@layer sections {
+#navigation .nav-logo { gap: 0; min-height: 56px; padding: 0 18px; }
+#navigation .nav-logo svg { width: 58px; height: 46px; }
+@media (max-width: 760px) {
+  #navigation .nav-logo { min-height: 50px; padding: 0 14px; }
+  #navigation .nav-logo svg { width: 48px; height: 38px; }
+}
 }

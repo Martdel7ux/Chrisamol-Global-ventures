@@ -29,7 +29,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <body class="m-text">
 <a class="skip" href="#main">Skip to content</a>
 <header id="navigation" class="nav" data-8b-section="navigation">
-  <a class="nav-logo" href="index.html" aria-label="Chrisamol Global, home"><svg viewBox="320 320 470 370" aria-hidden="true"><path fill="#1f2238" d="M390 366H534L573 590L531 627L493 410H405Q386 410 386 428V612Q386 631 405 631H467V674H390Q335 674 335 620V420Q335 366 390 366Z"/><path fill="#0e6a85" d="M771 332L563 517L627 545L476 675L535 640L541 674L620 674L637 577L704 536L617 510Z"/></svg>Chrisamol</a>
+  <a class="nav-logo" href="index.html" aria-label="Chrisamol Global, home"><svg viewBox="320 320 470 370" aria-hidden="true"><path fill="#1f2238" d="M390 366H534L573 590L531 627L493 410H405Q386 410 386 428V612Q386 631 405 631H467V674H390Q335 674 335 620V420Q335 366 390 366Z"/><path fill="#0e6a85" d="M771 332L563 517L627 545L476 675L535 640L541 674L620 674L637 577L704 536L617 510Z"/></svg></a>
   <nav id="nav-links" class="nav-links" aria-label="Main">
     <ul>
       <li><a class="m-link-2" href="about.html">About</a></li>
@@ -79,7 +79,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <label class="visually-hidden" for="enq-email">Email</label>
     <input id="enq-email" class="m-field" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
     <label class="visually-hidden" for="enq-service">Service</label>
-    <select id="enq-service" class="m-field" name="service"><option value="">Service of interest</option><option>Power system planning</option><option>Power system design</option><option>Project management</option><option>Electrification</option><option>Energy audits</option><option>Plant automation</option><option>Electrical supply</option><option>Civil works</option><option>Other</option></select>
+    <select id="enq-service" class="m-field" name="service"><option value="">Service of interest</option><optgroup label="Power systems engineering"><option>Power system planning</option><option>Power system design</option><option>Energy audits</option></optgroup><optgroup label="Power project management"><option>Project management</option><option>Electrification</option><option>Civil works</option></optgroup><optgroup label="Electrical equipment"><option>Process and plant automation solutions</option><option>Industrial and domestic system solutions</option></optgroup><optgroup label="Fleet video monitoring systems"><option>Intelligent vehicle solutions</option></optgroup><option>Other</option></select>
     <label class="visually-hidden" for="enq-message">Project details</label>
     <textarea id="enq-message" class="m-field" name="message" rows="5" placeholder="Location, scope, timeline…" required></textarea>
     <button class="m-btn" type="submit"><span class="m-btn__label">Send request</span><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>

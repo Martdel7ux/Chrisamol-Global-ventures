@@ -12,3 +12,5 @@
   - automation.jpg: photo by Dmitrijs Safrans on Unsplash, https://unsplash.com/photos/a-control-room-filled-with-lots-of-electronic-equipment-2CakbXfm_gM
   - supply.jpg: photo by Kier in Sight Archives on Unsplash, https://unsplash.com/photos/a-colorful-bundle-of-electrical-wires-on-a-light-background-Sbxf5Dbyerk
   - civil.jpg: photo by Toni  Reed on Unsplash, https://unsplash.com/photos/construction-worker-inspects-rebar-on-a-building-site-dSjrv4w1g1Q
+  - fleet.jpg: photo by Nicole Logan on Unsplash, https://unsplash.com/photos/a-person-driving-a-car-on-a-highway-UkPxN57vaDc
+- **About page, 'Who we work with' photo** (assets/img/clients.jpg): photo by Christina @ wocintechchat.com on Unsplash, https://unsplash.com/photos/group-of-people-sitting-beside-rectangular-wooden-table-with-laptops-faEfWCdOKIg
