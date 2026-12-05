@@ -366,3 +366,50 @@ motionKit.scene('care-track', () => {
     });
   });
 });
+
+/* testimonials: carousel arrows (home) and sector filter (testimonials page) */
+(() => {
+document.querySelectorAll('[data-carousel]').forEach(track => {
+  const section = track.closest('section');
+  const prev = section?.querySelector('[data-carousel-prev]');
+  const next = section?.querySelector('[data-carousel-next]');
+  if (!prev || !next) return;
+  const step = () => {
+    const card = track.querySelector('li');
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+    return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+  };
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  };
+  const go = dir => { track.scrollBy({ left: dir * step(), behavior: 'smooth' }); setTimeout(update, 450); };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  track.addEventListener('scrollend', update);
+  track.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); next.click(); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); prev.click(); }
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+});
+
+const list = document.querySelector('[data-filter-list]');
+if (!list) return;
+const chips = [...document.querySelectorAll('[data-filter]')];
+const cards = [...list.querySelectorAll('[data-sector]')];
+const count = document.querySelector('.reviews-count');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  const filter = chip.dataset.filter;
+  chips.forEach(other => other.setAttribute('aria-pressed', String(other === chip)));
+  let shown = 0;
+  cards.forEach(card => {
+    const show = filter === 'all' || card.dataset.sector === filter;
+    card.hidden = !show;
+    if (show) shown++;
+  });
+  if (count) count.textContent = filter === 'all' ? `Showing all ${shown} testimonials` : `Showing ${shown} of ${cards.length} testimonials`;
+}));
+})();
