@@ -597,3 +597,10 @@ main:has(> :is(#packs, .quote-band):last-child) + #footer { box-shadow: inset 0 
   .tm-grid > .tm-card { padding: 22px; }
 }
 }
+
+/* Contact details: room for the "WhatsApp" label */
+@layer sections {
+#visit .visit-details > div, #enquiry .enq-details > div { grid-template-columns: 92px minmax(0, 1fr); }
+@media (max-width: 760px) { #visit .visit-details > div { grid-template-columns: 84px minmax(0, 1fr); } }
+#visit .visit-details dd, #enquiry .enq-details dd { min-width: 0; overflow-wrap: anywhere; }
+}
