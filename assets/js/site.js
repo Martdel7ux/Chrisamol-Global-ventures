@@ -410,6 +410,43 @@ chips.forEach(chip => chip.addEventListener('click', () => {
     card.hidden = !show;
     if (show) shown++;
   });
-  if (count) count.textContent = filter === 'all' ? `Showing all ${shown} testimonials` : `Showing ${shown} of ${cards.length} testimonials`;
+  const label = count?.dataset.countLabel || 'testimonials';
+  if (count) count.textContent = filter === 'all' ? `Showing all ${shown} ${label}` : `Showing ${shown} of ${cards.length} ${label}`;
 }));
+})();
+
+/* projects page: photo viewer */
+(() => {
+const box = document.querySelector('.pj-lightbox');
+if (!box) return;
+const img = box.querySelector('.pj-lightbox__img');
+const text = box.querySelector('.pj-lightbox__text');
+const counter = box.querySelector('.pj-lightbox__count');
+const openers = [...document.querySelectorAll('[data-lightbox]')];
+let list = [], index = 0, opener = null;
+const show = i => {
+  index = (i + list.length) % list.length;
+  const src = list[index].querySelector('img');
+  img.src = src.currentSrc || src.src;
+  img.alt = src.alt;
+  text.textContent = src.alt;
+  counter.textContent = `${index + 1} / ${list.length}`;
+};
+openers.forEach(btn => btn.addEventListener('click', () => {
+  list = openers.filter(b => !b.closest('[hidden]'));
+  opener = btn;
+  show(list.indexOf(btn));
+  box.showModal();
+}));
+box.addEventListener('click', e => {
+  const act = e.target.closest('[data-lb]')?.dataset.lb;
+  if (act === 'close' || e.target === box) box.close();
+  else if (act === 'prev') show(index - 1);
+  else if (act === 'next') show(index + 1);
+});
+box.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') show(index - 1);
+  if (e.key === 'ArrowRight') show(index + 1);
+});
+box.addEventListener('close', () => opener?.focus());
 })();

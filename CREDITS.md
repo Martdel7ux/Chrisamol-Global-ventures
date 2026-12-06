@@ -3,6 +3,7 @@
 - **Design and code:** based on the free "Kitfell" template by [8B](https://8b.com/templates/kitfell/), MIT License (see LICENSE).
 - **Fonts:** Sora and Inter, via Google Fonts, SIL Open Font License.
 - **Photos and logo:** Chrisamol Global's own, taken from the company's 2022 annual report.
+- **Project photos** (assets/img/projects/): Chrisamol Global's own, supplied by the company.
 - **Service photos** (assets/img/services/), free under the Unsplash License (https://unsplash.com/license):
   - planning.jpg: photo by Fré Sonneveld on Unsplash, https://unsplash.com/photos/black-transmission-towers-under-green-sky-q6n8nIrDQHE
   - design.jpg: photo by EnCata PD on Unsplash, https://unsplash.com/photos/man-looking-at-circuit-board-design-on-computer-screen-ZmDk8tXQRS0
