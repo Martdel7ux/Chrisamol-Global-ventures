@@ -4,10 +4,10 @@
 - **Fonts:** Sora and Inter, via Google Fonts, SIL Open Font License.
 - **Photos and logo:** Chrisamol Global's own, taken from the company's 2022 annual report.
 - **power-systems.jpg** (assets/img/services/): Chrisamol Global's own, supplied by the company.
+- **project-management.jpg** (assets/img/services/): supplied by the client.
 - **Project photos** (assets/img/projects/): Chrisamol Global's own, supplied by the company.
 - **Service photos** (assets/img/services/), free under the Unsplash License (https://unsplash.com/license):
   - design.jpg: photo by EnCata PD on Unsplash, https://unsplash.com/photos/man-looking-at-circuit-board-design-on-computer-screen-ZmDk8tXQRS0
-  - management.jpg: photo by RONNAKORN TRIRAGANON on Unsplash, https://unsplash.com/photos/construction-workers-review-plans-at-a-job-site-IvEYfb-3B70
   - electrification.jpg: photo by Антон Дмитриев on Unsplash, https://unsplash.com/photos/utility-worker-repairing-overhead-power-lines-Q3WVbAfdOoY
   - audits.jpg: photo by Jon Moore on Unsplash, https://unsplash.com/photos/black-and-white-electric-meter-0MKzwPmehRE
   - automation.jpg: photo by Dmitrijs Safrans on Unsplash, https://unsplash.com/photos/a-control-room-filled-with-lots-of-electronic-equipment-2CakbXfm_gM

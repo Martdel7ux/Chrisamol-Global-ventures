@@ -615,7 +615,8 @@ main:has(> :is(#packs, .quote-band):last-child) + #footer { box-shadow: inset 0 
 .pj-item { margin: 0 0 18px; break-inside: avoid; }
 .pj-item[hidden] { display: none; }
 .pj-open { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-2); overflow: hidden; background: var(--color-8); cursor: zoom-in; }
-.pj-open img { display: block; width: 100%; height: auto; transition: transform 0.7s cubic-bezier(.2, .7, .2, 1); }
+.pj-open img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.7s cubic-bezier(.2, .7, .2, 1); }
+.pj-item--wide .pj-open img { aspect-ratio: 4 / 3; }
 .pj-open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(6 19 46 / 0.78), rgb(6 19 46 / 0) 48%); opacity: 0.85; transition: opacity 0.35s; }
 .pj-cap { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; display: grid; justify-items: start; gap: 9px; text-align: left; color: var(--color-5); }
 .pj-cap .m-badge { background: rgb(255 255 255 / 0.92); color: var(--color-2); }
