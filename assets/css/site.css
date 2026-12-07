@@ -233,7 +233,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @layer sections {
 #fitting { padding: var(--space-2) var(--space-1); }
 #fitting .fit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 6vw; align-items: start; }
-#fitting .fit-frame { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#fitting .fit-frame { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 #fitting .fit-photo { aspect-ratio: 3 / 4; border-radius: var(--radius-3); overflow: hidden; background: #000; }
 #fitting .fit-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 #fitting .fit-head { display: grid; justify-items: start; gap: 22px; margin-bottom: 56px; }
@@ -426,7 +426,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   [data-8b-live] #packs .packs-grid > li:nth-of-type(2n+2) { animation-name: packs-translate-m2, packs-rotate-m2; }
 }
 
-/* fitting swap: three photos in one held frame */
+/* fitting swap: four photos in one held frame */
 @media (prefers-reduced-motion: no-preference) {
   [data-8b-live] #fitting .fit-frame { position: sticky; top: 12vh; display: block; height: 76vh; border-radius: var(--radius-2); overflow: hidden; }
   [data-8b-live] #fitting .fit-photo { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
@@ -440,15 +440,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
   [data-8b-live] #fitting .fit-stories { grid-row: 3; grid-column: 1; padding: calc(44svh + 32px) 0 6svh; }
   [data-8b-live] #fitting .fit-story { min-height: 56svh; align-content: start; padding-top: 6svh; }
 }
-[data-8b-live] #fitting { timeline-scope: --fitting-t1, --fitting-t2; }
+[data-8b-live] #fitting { timeline-scope: --fitting-t1, --fitting-t2, --fitting-t3; }
 [data-8b-live] #fitting .fit-stories > li:nth-of-type(2) { view-timeline: --fitting-t1 block; view-timeline-inset: 0; }
 [data-8b-live] #fitting .fit-stories > li:nth-of-type(3) { view-timeline: --fitting-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #fitting .fit-frame > figure:nth-of-type(-n+3), [data-8b-live] #fitting .fit-frame > figure:is(:nth-of-type(2), :nth-of-type(3)) > img { animation-range: cover 15vh cover 55vh; }
+[data-8b-live] #fitting .fit-stories > li:nth-of-type(4) { view-timeline: --fitting-t3 block; view-timeline-inset: 0; }
+[data-8b-live] #fitting .fit-frame > figure:nth-of-type(-n+4), [data-8b-live] #fitting .fit-frame > figure:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > img { animation-range: cover 15vh cover 55vh; }
 [data-8b-live] #fitting .fit-frame > figure:nth-of-type(2) { animation-name: fitting-clip, fitting-scale; animation-timeline: --fitting-t1, --fitting-t2; animation-timing-function: var(--ease-power2-inout), cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: backwards, both; transform: none; }
 [data-8b-live] #fitting .fit-frame > figure:nth-of-type(2) > img { animation-name: fitting-img-scale; animation-timeline: --fitting-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
 [data-8b-live] #fitting .fit-frame > figure:nth-of-type(1) { animation-name: fitting-scale; animation-timeline: --fitting-t1; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; transform: none; }
-[data-8b-live] #fitting .fit-frame > figure:nth-of-type(3) { animation-name: fitting-clip; animation-timeline: --fitting-t2; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: backwards; }
+[data-8b-live] #fitting .fit-frame > figure:nth-of-type(3) { animation-name: fitting-clip, fitting-scale; animation-timeline: --fitting-t2, --fitting-t3; animation-timing-function: var(--ease-power2-inout), cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: backwards, both; transform: none; }
+[data-8b-live] #fitting .fit-frame > figure:nth-of-type(4) { animation-name: fitting-clip; animation-timeline: --fitting-t3; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: backwards; }
 [data-8b-live] #fitting .fit-frame > figure:nth-of-type(3) > img { animation-name: fitting-img-scale; animation-timeline: --fitting-t2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #fitting .fit-frame > figure:nth-of-type(4) > img { animation-name: fitting-img-scale; animation-timeline: --fitting-t3; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
 @keyframes fitting-clip { 0% { clip-path: inset(100% 0% 0%); } 100% { clip-path: inset(0%); } }
 @keyframes fitting-img-scale { 0% { scale: 1.16; } 100% { scale: 1; } }
 @keyframes fitting-scale { 0% { scale: 1; } 100% { scale: 1.08; } }
@@ -649,4 +652,9 @@ main:has(> :is(#packs, .quote-band):last-child) + #footer { box-shadow: inset 0 
   .pj-lightbox__img { max-height: calc(100dvh - 200px); }
   .pj-lightbox__prev, .pj-lightbox__next { top: auto; bottom: 20px; translate: none; }
 }
+}
+
+/* Justified paragraphs across the site */
+@layer sections {
+p:not(.m-text-2, .m-text-3, .m-text-4, .m-text-5, .m-text-6) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 }
